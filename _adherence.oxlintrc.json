@@ -1,0 +1,369 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/core/**",
+              "components/race/**",
+              "ui_kits/goldcup_site/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Noto Sans JP|Shippori Mincho B1|Oswald|Anton))/i]",
+        "message": "Font not provided by the design system. Available: Noto Sans JP, Shippori Mincho B1, Oswald, Anton."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: variant, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Badge> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|block|arrow|as|disabled|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, block, arrow, as, disabled."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='as'] > Literal[value!=/^(?:button|a)$/]",
+        "message": "<Button> as must be one of 'button' | 'a'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|foil|pad|key|ref|className|style|children)$/]",
+        "message": "<Card> doesn't accept that prop. Declared props: tone, foil, pad."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:paper|gold|ink)$/]",
+        "message": "<Card> tone must be one of 'paper' | 'gold' | 'ink'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Countdown'] > JSXAttribute > JSXIdentifier[name!=/^(?:days|hours|mins|invert|label|key|ref|className|style|children)$/]",
+        "message": "<Countdown> doesn't accept that prop. Declared props: days, hours, mins, invert, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RiderCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:number|name|kana|region|rclass|photo|key|ref|className|style|children)$/]",
+        "message": "<RiderCard> doesn't accept that prop. Declared props: number, name, kana, region, rclass, photo."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ScheduleDay'] > JSXAttribute > JSXIdentifier[name!=/^(?:dayLabel|date|weekday|title|status|highlight|key|ref|className|style|children)$/]",
+        "message": "<ScheduleDay> doesn't accept that prop. Declared props: dayLabel, date, weekday, title, status, highlight."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ScheduleDay'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:受付前|受付中|締切|終了)$/]",
+        "message": "<ScheduleDay> status must be one of '受付前' | '受付中' | '締切' | '終了'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SectionHeader'] > JSXAttribute > JSXIdentifier[name!=/^(?:kicker|title|align|invert|key|ref|className|style|children)$/]",
+        "message": "<SectionHeader> doesn't accept that prop. Declared props: kicker, title, align, invert."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SectionHeader'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:left|center)$/]",
+        "message": "<SectionHeader> align must be one of 'left' | 'center'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Badge": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "Card": {
+        "replaces": []
+      },
+      "Countdown": {
+        "replaces": []
+      },
+      "RiderCard": {
+        "replaces": []
+      },
+      "ScheduleDay": {
+        "replaces": []
+      },
+      "SectionHeader": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent",
+      "--accent-strong",
+      "--bg-page",
+      "--bg-page-dark",
+      "--border-default",
+      "--border-gold",
+      "--border-strong",
+      "--bw",
+      "--bw-hair",
+      "--bw-thick",
+      "--champagne",
+      "--container",
+      "--container-narrow",
+      "--cream",
+      "--crimson",
+      "--dur",
+      "--dur-fast",
+      "--dur-slow",
+      "--ease-out",
+      "--ease-spring",
+      "--emerald",
+      "--font-body",
+      "--font-cond",
+      "--font-display",
+      "--font-gothic",
+      "--font-mincho",
+      "--font-poster",
+      "--fs-2xl",
+      "--fs-3xl",
+      "--fs-4xl",
+      "--fs-base",
+      "--fs-caption",
+      "--fs-lg",
+      "--fs-md",
+      "--fs-poster",
+      "--fs-sm",
+      "--fs-xl",
+      "--fw-black",
+      "--fw-bold",
+      "--fw-medium",
+      "--fw-regular",
+      "--gold-100",
+      "--gold-200",
+      "--gold-300",
+      "--gold-400",
+      "--gold-50",
+      "--gold-500",
+      "--gold-600",
+      "--gold-700",
+      "--gold-800",
+      "--gold-900",
+      "--grad-gold",
+      "--grad-gold-soft",
+      "--grad-ink",
+      "--grad-red",
+      "--gutter",
+      "--ink-400",
+      "--ink-500",
+      "--ink-600",
+      "--ink-700",
+      "--ink-800",
+      "--ink-900",
+      "--lh-body",
+      "--lh-snug",
+      "--lh-tight",
+      "--line",
+      "--line-strong",
+      "--link",
+      "--ls-normal",
+      "--ls-tight",
+      "--ls-wide",
+      "--ls-wider",
+      "--muted",
+      "--paper",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-pill",
+      "--radius-sm",
+      "--radius-xl",
+      "--radius-xs",
+      "--red-500",
+      "--red-600",
+      "--ring-gold",
+      "--section-y",
+      "--shadow-gold",
+      "--shadow-inset-gold",
+      "--shadow-lg",
+      "--shadow-md",
+      "--shadow-sm",
+      "--sky",
+      "--sp-0",
+      "--sp-1",
+      "--sp-10",
+      "--sp-12",
+      "--sp-16",
+      "--sp-2",
+      "--sp-20",
+      "--sp-24",
+      "--sp-3",
+      "--sp-32",
+      "--sp-4",
+      "--sp-5",
+      "--sp-6",
+      "--sp-8",
+      "--status-open",
+      "--stripe-gold",
+      "--stripe-warning",
+      "--surface-card",
+      "--surface-gold",
+      "--surface-raised",
+      "--text-body",
+      "--text-gold",
+      "--text-muted",
+      "--text-on-dark",
+      "--text-on-gold",
+      "--text-strong"
+    ],
+    "tokenKinds": {
+      "--gold-50": "color",
+      "--gold-100": "color",
+      "--gold-200": "color",
+      "--gold-300": "color",
+      "--gold-400": "color",
+      "--gold-500": "color",
+      "--gold-600": "color",
+      "--gold-700": "color",
+      "--gold-800": "color",
+      "--gold-900": "color",
+      "--champagne": "color",
+      "--cream": "color",
+      "--ink-900": "color",
+      "--ink-800": "color",
+      "--ink-700": "color",
+      "--ink-600": "color",
+      "--ink-500": "color",
+      "--ink-400": "color",
+      "--paper": "color",
+      "--line": "color",
+      "--line-strong": "color",
+      "--muted": "color",
+      "--red-500": "color",
+      "--red-600": "color",
+      "--crimson": "color",
+      "--emerald": "color",
+      "--sky": "color",
+      "--grad-gold": "color",
+      "--grad-gold-soft": "color",
+      "--grad-ink": "color",
+      "--grad-red": "color",
+      "--bg-page": "color",
+      "--bg-page-dark": "color",
+      "--surface-card": "color",
+      "--surface-raised": "color",
+      "--surface-gold": "color",
+      "--text-strong": "font",
+      "--text-body": "font",
+      "--text-muted": "font",
+      "--text-on-dark": "font",
+      "--text-on-gold": "font",
+      "--text-gold": "font",
+      "--border-default": "color",
+      "--border-strong": "color",
+      "--border-gold": "color",
+      "--accent": "color",
+      "--accent-strong": "color",
+      "--status-open": "color",
+      "--link": "color",
+      "--font-gothic": "font",
+      "--font-mincho": "font",
+      "--font-cond": "font",
+      "--font-poster": "font",
+      "--font-body": "font",
+      "--font-display": "font",
+      "--fs-caption": "spacing",
+      "--fs-sm": "spacing",
+      "--fs-base": "spacing",
+      "--fs-md": "spacing",
+      "--fs-lg": "spacing",
+      "--fs-xl": "spacing",
+      "--fs-2xl": "spacing",
+      "--fs-3xl": "font",
+      "--fs-4xl": "font",
+      "--fs-poster": "font",
+      "--lh-tight": "font",
+      "--lh-snug": "font",
+      "--lh-body": "font",
+      "--ls-tight": "font",
+      "--ls-normal": "font",
+      "--ls-wide": "font",
+      "--ls-wider": "font",
+      "--fw-regular": "font",
+      "--fw-medium": "font",
+      "--fw-bold": "font",
+      "--fw-black": "font",
+      "--sp-0": "spacing",
+      "--sp-1": "spacing",
+      "--sp-2": "spacing",
+      "--sp-3": "spacing",
+      "--sp-4": "spacing",
+      "--sp-5": "spacing",
+      "--sp-6": "spacing",
+      "--sp-8": "spacing",
+      "--sp-10": "spacing",
+      "--sp-12": "spacing",
+      "--sp-16": "spacing",
+      "--sp-20": "spacing",
+      "--sp-24": "spacing",
+      "--sp-32": "spacing",
+      "--container": "spacing",
+      "--container-narrow": "spacing",
+      "--gutter": "spacing",
+      "--section-y": "spacing",
+      "--radius-xs": "radius",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-lg": "radius",
+      "--radius-xl": "radius",
+      "--radius-pill": "radius",
+      "--bw-hair": "spacing",
+      "--bw": "spacing",
+      "--bw-thick": "spacing",
+      "--shadow-sm": "shadow",
+      "--shadow-md": "shadow",
+      "--shadow-lg": "shadow",
+      "--shadow-gold": "shadow",
+      "--shadow-inset-gold": "shadow",
+      "--ring-gold": "shadow",
+      "--ease-out": "other",
+      "--ease-spring": "other",
+      "--dur-fast": "other",
+      "--dur": "other",
+      "--dur-slow": "other",
+      "--stripe-gold": "color",
+      "--stripe-warning": "color"
+    },
+    "fontFamilies": [
+      "Anton",
+      "Noto Sans JP",
+      "Oswald",
+      "Shippori Mincho B1"
+    ]
+  }
+}
